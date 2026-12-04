@@ -57,6 +57,20 @@ const skills: Skill[] = [
     description: ""
   },
   {
+    name: "Power BI",
+    level: 80,
+    category: "Tools & Platforms",
+    logo: "/images/skills/powerbi_logo.png",
+    description: ""
+  },
+  {
+    name: "Excel",
+    level: 85,
+    category: "Tools & Platforms",
+    logo: "/images/skills/excel_logo.png",
+    description: ""
+  },
+  {
     name: "GitHub",
     level: 85,
     category: "Tools & Platforms",

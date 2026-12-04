@@ -152,32 +152,7 @@ const EducationSection = () => {
 
             <CardSwap width="100%" height={440} cardDistance={40} verticalDistance={50} delay={4000} skewAmount={3}>
 
-              {/* Card 1: Python */}
-              <Card className="!rounded-none bg-[#131b24] border border-gray-800 p-6 flex flex-col justify-between shadow-2xl relative overflow-hidden group">
-                {/* Background Image & Overlay */}
-                <div className="absolute inset-0 z-0">
-                  <img
-                    src="/python-cert.webp"
-                    alt="Python for Data Science Certificate"
-                    width={550}
-                    height={380}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="relative z-10 flex flex-col h-full justify-between">
-                  <div>
-                    <TextShimmer className='text-xl font-bold bg-[linear-gradient(110deg,#9ca3af_25%,#ffffff_50%,#9ca3af_75%)] mb-1 drop-shadow-md' as='h4'>
-                      ℙ𝕪𝕥𝕙𝕠𝕟 𝕗𝕠𝕣 𝔻𝕒𝕥𝕒 𝕊𝕔𝕚𝕖𝕟𝕔𝕖
-                    </TextShimmer>
-                  </div>
-                </div>
-              </Card>
-
-              {/* Card 2: Generative AI */}
+              {/* Card 1: Generative AI */}
               <Card className="!rounded-none bg-[#131b24] border border-gray-800 p-6 flex flex-col justify-between shadow-2xl ">
                 <div className="absolute inset-0 z-0">
                   <img

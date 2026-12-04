@@ -5,7 +5,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 import './Traits.css';
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
+import { DotLottieReact, setWasmUrl, type DotLottie } from "@lottiefiles/dotlottie-react";
+
+setWasmUrl("/dotlottie-player.wasm");
 
 interface Trait {
     title: React.ReactNode;
@@ -19,12 +21,12 @@ const traitsData: Trait[] = [
     {
         title: "Problem Solver",
         desc: "Treating problems as technical challenges.",
-        lottieUrl: "https://lottie.host/f32aea85-3f12-450a-a72f-0818248e14c0/KDxCaLNiBC.lottie"
+        lottieUrl: "/lottie/problem-solver.lottie"
     },
     {
         title: "Adaptive",
         desc: "Stay updated with rapidly changing tech.",
-        lottieUrl: "https://lottie.host/e6dbdf70-1f06-449b-b09d-361bc5005baa/J5yGqwffqf.lottie"
+        lottieUrl: "/lottie/adaptive.lottie"
     },
     {
         title: "Team Player",
@@ -34,17 +36,17 @@ const traitsData: Trait[] = [
     {
         title: <>Innovation <br /> &nbsp;&nbsp;Focused</>,
         desc: "Seek knowledge and contribute ideas.",
-        lottieUrl: "https://lottie.host/2d056247-245a-4112-bd09-943f739fc561/bwv5ow2iwG.lottie"
+        lottieUrl: "/lottie/innovation-focused.lottie"
     },
     {
         title: "Time Management",
         desc: "Prioritize tasks and meet deadlines fast.",
-        lottieUrl: "https://lottie.host/b9dc81f0-a827-4134-80bb-59108e542e38/i0fiaWBgNs.lottie"
+        lottieUrl: "/lottie/time-management.lottie"
     },
     {
         title: "Accountability",
         desc: "Own mistakes, accept blame, and offer solutions.",
-        lottieUrl: "https://lottie.host/714ba4dc-22c1-46d6-ad6b-ff39c2f00b5a/UpuHsp1ST1.lottie"
+        lottieUrl: "/lottie/accountability.lottie"
     },
 ];
 
@@ -52,6 +54,7 @@ const TraitsCard: React.FC = () => {
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+    const dotLottieRefs = useRef<(DotLottie | null)[]>([]);
 
     useLayoutEffect(() => {
         const ctx = gsap.context(() => {
@@ -86,10 +89,15 @@ const TraitsCard: React.FC = () => {
                     ref={(el) => { cardsRef.current[index] = el }}
                     className="card-item cursor-target"
                     data-desc={trait.desc}
-                    onMouseEnter={() => setHoveredIndex(index)}
-                    onMouseLeave={() => setHoveredIndex(null)}
+                    onMouseEnter={() => {
+                        setHoveredIndex(index);
+                        dotLottieRefs.current[index]?.play();
+                    }}
+                    onMouseLeave={() => {
+                        setHoveredIndex(null);
+                    }}
                 >
-                    {(trait.lottieUrl || trait.imageUrl) && hoveredIndex === index && (
+                    {(trait.lottieUrl || trait.imageUrl) && (
                         <div style={{
                             position: 'absolute',
                             top: '10%',
@@ -98,7 +106,9 @@ const TraitsCard: React.FC = () => {
                             width: '80px',
                             height: '80px',
                             zIndex: 10,
-                            pointerEvents: 'none'
+                            pointerEvents: 'none',
+                            opacity: hoveredIndex === index ? 1 : 0,
+                            transition: 'opacity 0.25s ease'
                         }}>
                             {trait.imageUrl ? (
                                 <img
@@ -106,7 +116,7 @@ const TraitsCard: React.FC = () => {
                                     alt={typeof trait.title === 'string' ? trait.title : 'Trait icon'}
                                     width={80}
                                     height={80}
-                                    loading="lazy"
+                                    loading="eager"
                                     decoding="async"
                                     className="w-full h-full object-contain"
                                 />
@@ -115,6 +125,10 @@ const TraitsCard: React.FC = () => {
                                     src={trait.lottieUrl}
                                     loop={true}
                                     autoplay={true}
+                                    renderConfig={{ freezeOnOffscreen: false }}
+                                    dotLottieRefCallback={(instance) => {
+                                        dotLottieRefs.current[index] = instance;
+                                    }}
                                 />
                             )}
                         </div>
