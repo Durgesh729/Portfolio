@@ -108,20 +108,34 @@ export default function ScrollExpandMedia({ children }: { children: React.ReactN
         return;
       }
       const iframeEl = iframeContainerRef.current?.querySelector('iframe');
-      if (iframeEl && iframeEl.contentWindow) {
+      if (iframeEl && iframeEl.contentWindow && iframeEl.src) {
         try {
-          const targetOrigin = iframeEl.src ? new URL(iframeEl.src).origin : 'https://portfolio729.vercel.app';
-          if (isAllowedOrigin(targetOrigin)) {
-            iframeEl.contentWindow.postMessage(
-              {
-                source: 'durgesh-portfolio-entry',
-                version: 1,
-                type: 'PORTFOLIO_PING',
-                timestamp: Date.now(),
-              },
-              targetOrigin
-            );
+          const targetOrigin = new URL(iframeEl.src).origin;
+          if (!isAllowedOrigin(targetOrigin)) {
+            return;
           }
+
+          // Skip initial about:blank or mismatched same-origin frames before targetOrigin commits
+          try {
+            if (
+              iframeEl.contentWindow.location.href === 'about:blank' ||
+              iframeEl.contentWindow.location.origin !== targetOrigin
+            ) {
+              return;
+            }
+          } catch {
+            // SecurityError indicates the iframe has committed a cross-origin navigation
+          }
+
+          iframeEl.contentWindow.postMessage(
+            {
+              source: 'durgesh-portfolio-entry',
+              version: 1,
+              type: 'PORTFOLIO_PING',
+              timestamp: Date.now(),
+            },
+            targetOrigin
+          );
         } catch {
           // ignore origin parsing error
         }
